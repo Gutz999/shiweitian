@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食为天 · 需 饮食之道</title>
+<meta name="description" content="食为天，一份关于饮食的常识：食材、调料、器械、烹饪手法，四卷读懂一顿家常饭。一饭一蔬，皆是天时。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"></noscript>
+<link rel="stylesheet" href="assets/base.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="home">
+<a class="skip" href="#volumes">跳到内容</a>
+
+<header class="site-header site-header--hero">
+  <div class="wrap site-header__in">
+    <a class="brand" href="index.html" aria-label="食为天 首页">
+      <span class="brand__name">食为天</span>
+      <span class="brand__sub">需 · 饮食之道</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <h1 class="sr-only" id="heroTitle">食为天 · 民以食为天，一饭一蔬，皆是天时</h1>
+
+    <div class="hero__type" aria-hidden="true">
+      <span class="hero__line hero__line--l">民以</span>
+      <span class="hero__gap"></span>
+      <span class="hero__line hero__line--r">为天</span>
+    </div>
+
+    <div class="hero__meta" aria-hidden="true">
+      <strong>一饭一蔬，皆是天时。</strong>
+    </div>
+
+    <div class="hero__stage" id="cooker3d">
+      <canvas id="cookerCanvas" tabindex="0" aria-label="一只白色电饭煲，可左右拖动旋转。面板上的导航可跳转到网站各页。"></canvas>
+      <div class="fallback-cooker" aria-hidden="true"></div>
+      <div class="panel-ui" id="panelOverlay" aria-label="电饭煲面板导航">
+        <nav class="panel-ui__functions" aria-label="主导航">
+          <a class="pkey pkey--tall" href="index.html" aria-current="page"><span>首页</span></a>
+          <a class="pkey pkey--tall" href="cai/index.html"><span>食材</span></a>
+          <a class="pkey pkey--tall" href="wei/index.html"><span>调料</span></a>
+          <a class="pkey pkey--tall" href="qi/index.html"><span>器械</span></a>
+          <a class="pkey pkey--tall" href="fa/index.html"><span>手法</span></a>
+          <a class="pkey pkey--tall" href="about/index.html"><span>关于</span></a>
+        </nav>
+      </div>
+      <p class="hero__fallback-note" hidden>当前浏览器未启用 3D，面板按钮仍可使用</p>
+    </div>
+
+  </section>
+
+  <section class="volumes" id="volumes" aria-labelledby="volumesTitle">
+    <div class="wrap">
+      <div class="volumes__head reveal">
+        <div>
+          <span class="kicker">CONTENTS · 四卷</span>
+          <h2 class="volumes__title" id="volumesTitle">从地里到嘴里</h2>
+        </div>
+        <p class="volumes__note">食材是一桌饭的底子，调料是灶台边另一只看不见的手。器不替你炒菜，法却是水、火、油、时间的排法。</p>
+      </div>
+      <div class="volume-grid">
+        <a class="volume reveal" href="cai/index.html">
+          <span class="volume__no">卷一 · 材</span>
+          <span class="volume__arrow" aria-hidden="true">↗</span>
+          <span class="volume__char" aria-hidden="true">材</span>
+          <span class="volume__name">食材</span>
+          <span class="volume__motto">坤生万物。</span>
+        </a>
+        <a class="volume reveal" href="wei/index.html">
+          <span class="volume__no">卷二 · 味</span>
+          <span class="volume__arrow" aria-hidden="true">↗</span>
+          <span class="volume__char" aria-hidden="true">味</span>
+          <span class="volume__name">调料</span>
+          <span class="volume__motto">一味之差，一菜之别。</span>
+        </a>
+        <a class="volume reveal" href="qi/index.html">
+          <span class="volume__no">卷三 · 器</span>
+          <span class="volume__arrow" aria-hidden="true">↗</span>
+          <span class="volume__char" aria-hidden="true">器</span>
+          <span class="volume__name">器械</span>
+          <span class="volume__motto">工欲善其事，必先利其器。</span>
+        </a>
+        <a class="volume reveal" href="fa/index.html">
+          <span class="volume__no">卷四 · 法</span>
+          <span class="volume__arrow" aria-hidden="true">↗</span>
+          <span class="volume__char" aria-hidden="true">法</span>
+          <span class="volume__name">烹饪手法</span>
+          <span class="volume__motto">一肉也，治之异术，则二肴焉。</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <blockquote class="footer__quote">云上于天，需；君子以饮食宴乐。<cite>《周易 · 需卦 · 象》</cite></blockquote>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h3>四卷索引</h3>
+          <ul>
+            <li><a href="cai/index.html">卷一 · 材</a></li>
+            <li><a href="wei/index.html">卷二 · 味</a></li>
+            <li><a href="qi/index.html">卷三 · 器</a></li>
+            <li><a href="fa/index.html">卷四 · 法</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>站内</h3>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about/index.html">关于</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>
+        <span class="footer__slogan">一饭一蔬，皆是天时。</span><br>
+        <span class="footer__credit">© 2026 食为天 · 制作组：夏明辉（主思路 · 策划）、蔡杭志、齐旭芳（执行方案）</span>
+      </div>
+      <div>本站内容为饮食文化分享，不构成健康或医疗建议。</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/hero3d.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
