@@ -17,9 +17,9 @@
 
 <header class="site-header site-header--hero">
   <div class="wrap site-header__in">
-    <a class="brand" href="index.html" aria-label="食为天 首页">
-      <span class="brand__name">食为天</span>
-      <span class="brand__sub">需 · 饮食之道</span>
+    <a class="brand" href="index.html" aria-label="需 · 饮食之道 首页">
+      <span class="brand__name">需</span>
+      <span class="brand__sub">· 饮食之道</span>
     </a>
   </div>
 </header>
@@ -28,32 +28,13 @@
   <section class="hero" id="home" aria-labelledby="heroTitle">
     <h1 class="sr-only" id="heroTitle">食为天 · 民以食为天，一饭一蔬，皆是天时</h1>
 
-    <div class="hero__type" aria-hidden="true">
-      <span class="hero__line hero__line--l">民以</span>
-      <span class="hero__gap"></span>
-      <span class="hero__line hero__line--r">为天</span>
-    </div>
-
-    <div class="hero__meta" aria-hidden="true">
-      <strong>一饭一蔬，皆是天时。</strong>
-    </div>
-
-    <div class="hero__stage" id="cooker3d">
-      <canvas id="cookerCanvas" tabindex="0" aria-label="一只白色电饭煲，可左右拖动旋转。面板上的导航可跳转到网站各页。"></canvas>
-      <div class="fallback-cooker" aria-hidden="true"></div>
-      <div class="panel-ui" id="panelOverlay" aria-label="电饭煲面板导航">
-        <nav class="panel-ui__functions" aria-label="主导航">
-          <a class="pkey pkey--tall" href="index.html" aria-current="page"><span>首页</span></a>
-          <a class="pkey pkey--tall" href="cai/index.html"><span>食材</span></a>
-          <a class="pkey pkey--tall" href="wei/index.html"><span>调料</span></a>
-          <a class="pkey pkey--tall" href="qi/index.html"><span>器械</span></a>
-          <a class="pkey pkey--tall" href="fa/index.html"><span>手法</span></a>
-          <a class="pkey pkey--tall" href="about/index.html"><span>关于</span></a>
-        </nav>
+    <div class="hero__parallax">
+      <div class="hero__type" aria-hidden="true">
+        <span class="hero__line hero__line--l">民以食</span>
+        <span class="hero__line hero__line--r">为天</span>
       </div>
-      <p class="hero__fallback-note" hidden>当前浏览器未启用 3D，面板按钮仍可使用</p>
-    </div>
 
+    </div>
   </section>
 
   <section class="volumes" id="volumes" aria-labelledby="volumesTitle">
@@ -132,8 +113,6 @@
   </div>
 </footer>
 
-<script src="assets/vendor/three.min.js"></script>
-<script src="assets/hero3d.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

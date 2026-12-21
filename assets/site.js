@@ -1,6 +1,27 @@
 (function(){
   var doc = document;
 
+  /* ---------- home hero scroll ---------- */
+  var hero = doc.querySelector('.hero');
+  if(hero){
+    var reduceHeroMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var heroTicking = false;
+    var updateHero = function(){
+      heroTicking = false;
+      if(reduceHeroMotion) return;
+      var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
+      var shift = Math.min(y * 0.32, window.innerHeight * 0.42);
+      hero.style.setProperty('--hero-shift', shift.toFixed(1) + 'px');
+    };
+    if(!reduceHeroMotion){
+      window.addEventListener('scroll', function(){
+        if(!heroTicking){ heroTicking = true; requestAnimationFrame(updateHero); }
+      }, {passive: true});
+      window.addEventListener('resize', updateHero);
+      updateHero();
+    }
+  }
+
   /* ---------- accessible tabs ---------- */
   doc.querySelectorAll('[data-tabs]').forEach(function(root){
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
