@@ -1,6 +1,38 @@
 (function(){
   var doc = document;
 
+  /* ---------- home scroll: title lifts, then volumes rise ---------- */
+  var homeHero = doc.querySelector('.home .hero');
+  if(homeHero){
+    var volumes = doc.querySelector('.volumes');
+    var volumesWrap = volumes ? volumes.querySelector('.wrap') : null;
+    var reduceHomeMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var homeTicking = false;
+    var updateHomeScroll = function(){
+      homeTicking = false;
+      if(reduceHomeMotion) return;
+      var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
+      var vh = window.innerHeight || doc.documentElement.clientHeight;
+      var heroH = homeHero.offsetHeight || vh;
+      var p = Math.max(0, Math.min(1, y / heroH));
+      var rise = p * Math.min(heroH * 0.78, vh * 0.78);
+      homeHero.style.setProperty('--hero-rise', rise.toFixed(1) + 'px');
+      if(volumes && volumesWrap){
+        var top = volumes.getBoundingClientRect().top;
+        var vp = Math.max(0, Math.min(1, 1 - top / vh));
+        var volRise = (1 - vp) * Math.min(64, vh * 0.07);
+        volumes.style.setProperty('--vol-rise', volRise.toFixed(1) + 'px');
+      }
+    };
+    if(!reduceHomeMotion){
+      window.addEventListener('scroll', function(){
+        if(!homeTicking){ homeTicking = true; requestAnimationFrame(updateHomeScroll); }
+      }, {passive: true});
+      window.addEventListener('resize', updateHomeScroll);
+      updateHomeScroll();
+    }
+  }
+
   /* ---------- accessible tabs ---------- */
   doc.querySelectorAll('[data-tabs]').forEach(function(root){
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
