@@ -33,42 +33,29 @@
     }
   }
 
-  /* ---------- wing-triggered site index ---------- */
-  var indexDrawer = doc.getElementById('siteIndex');
+  /* ---------- wing-triggered text index ---------- */
+  var indexMenu = doc.getElementById('siteIndex');
   var indexTrigger = doc.getElementById('wingTrigger');
-  if(indexDrawer && indexTrigger){
-    var indexPanel = indexDrawer.querySelector('.site-index__panel');
-    var indexLastFocus = null;
-    var openIndex = function(){
-      indexLastFocus = doc.activeElement;
-      indexDrawer.classList.add('is-open');
-      indexDrawer.setAttribute('aria-hidden', 'false');
-      indexTrigger.setAttribute('aria-expanded', 'true');
-      doc.documentElement.classList.add('index-open');
-      if(indexPanel) indexPanel.focus();
-    };
-    var closeIndex = function(){
-      indexDrawer.classList.remove('is-open');
-      indexDrawer.setAttribute('aria-hidden', 'true');
-      indexTrigger.setAttribute('aria-expanded', 'false');
-      doc.documentElement.classList.remove('index-open');
-      if(indexLastFocus && indexLastFocus.focus) indexLastFocus.focus();
+  if(indexMenu && indexTrigger){
+    var indexWrap = indexMenu.parentNode;
+    var setIndex = function(open){
+      indexMenu.classList.toggle('is-open', open);
+      indexMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      indexTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(indexWrap && indexWrap.classList) indexWrap.classList.toggle('is-open', open);
     };
     indexTrigger.addEventListener('click', function(){
-      if(indexDrawer.classList.contains('is-open')) closeIndex(); else openIndex();
+      setIndex(!indexMenu.classList.contains('is-open'));
     });
-    indexDrawer.addEventListener('click', function(e){
-      if(e.target.closest && e.target.closest('[data-index-close]')) closeIndex();
+    doc.addEventListener('click', function(e){
+      if(!indexMenu.classList.contains('is-open')) return;
+      if(indexMenu.contains(e.target) || indexTrigger.contains(e.target)) return;
+      setIndex(false);
     });
     doc.addEventListener('keydown', function(e){
-      if(!indexDrawer.classList.contains('is-open')) return;
-      if(e.key === 'Escape'){ closeIndex(); return; }
-      if(e.key === 'Tab' && indexPanel){
-        var focusable = Array.prototype.slice.call(indexPanel.querySelectorAll('a[href], button:not([disabled])'));
-        if(!focusable.length) return;
-        var firstEl = focusable[0], lastEl = focusable[focusable.length - 1];
-        if(e.shiftKey && doc.activeElement === firstEl){ e.preventDefault(); lastEl.focus(); }
-        else if(!e.shiftKey && doc.activeElement === lastEl){ e.preventDefault(); firstEl.focus(); }
+      if(e.key === 'Escape' && indexMenu.classList.contains('is-open')){
+        setIndex(false);
+        indexTrigger.focus();
       }
     });
   }

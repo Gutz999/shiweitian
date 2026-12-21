@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="assets/base.css?v=20261221c">
+<link rel="stylesheet" href="assets/base.css?v=20261221d">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="home">
@@ -24,9 +24,23 @@
   </div>
 </header>
 
-<button class="wing-trigger" id="wingTrigger" type="button" aria-controls="siteIndex" aria-expanded="false" aria-label="打开索引">
-  <img src="assets/img/cola-wing.png" alt="" width="256" height="256">
-</button>
+<div class="wing-nav">
+  <button class="wing-trigger" id="wingTrigger" type="button" aria-controls="siteIndex" aria-expanded="false" aria-label="打开索引">
+    <img src="assets/img/cola-wing.png" alt="" width="256" height="256">
+  </button>
+  <nav class="wing-index" id="siteIndex" aria-label="站点索引" aria-hidden="true">
+    <div class="wing-index__group" role="group" aria-label="四卷索引">
+      <a href="cai/index.html" style="--i:0">卷一 · 材</a>
+      <a href="wei/index.html" style="--i:1">卷二 · 味</a>
+      <a href="qi/index.html" style="--i:2">卷三 · 器</a>
+      <a href="fa/index.html" style="--i:3">卷四 · 法</a>
+    </div>
+    <div class="wing-index__group" role="group" aria-label="站内">
+      <a href="index.html" aria-current="page" style="--i:4">首页</a>
+      <a href="about/index.html" style="--i:5">关于</a>
+    </div>
+  </nav>
+</div>
 
 <main>
   <section class="hero" id="home" aria-labelledby="heroTitle">
@@ -96,39 +110,6 @@
   </div>
 </footer>
 
-<div class="site-index" id="siteIndex" aria-hidden="true">
-  <div class="site-index__scrim" data-index-close></div>
-  <aside class="site-index__panel" role="dialog" aria-modal="true" aria-labelledby="siteIndexTitle" tabindex="-1">
-    <div class="site-index__head">
-      <div>
-        <span class="site-index__kicker">CONTENTS</span>
-        <h2 class="site-index__title" id="siteIndexTitle">索引</h2>
-      </div>
-      <button class="site-index__close" type="button" data-index-close aria-label="关闭索引">
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="site-index__body">
-      <section class="site-index__group" aria-labelledby="indexVolumes">
-        <h3 id="indexVolumes">四卷索引</h3>
-        <ul>
-          <li style="--i:0"><a href="cai/index.html">卷一 · 材</a></li>
-          <li style="--i:1"><a href="wei/index.html">卷二 · 味</a></li>
-          <li style="--i:2"><a href="qi/index.html">卷三 · 器</a></li>
-          <li style="--i:3"><a href="fa/index.html">卷四 · 法</a></li>
-        </ul>
-      </section>
-      <section class="site-index__group" aria-labelledby="indexSite">
-        <h3 id="indexSite">站内</h3>
-        <ul>
-          <li style="--i:4"><a href="index.html" aria-current="page">首页</a></li>
-          <li style="--i:5"><a href="about/index.html">关于</a></li>
-        </ul>
-      </section>
-    </div>
-  </aside>
-</div>
-
-<script src="assets/site.js?v=20261221c"></script>
+<script src="assets/site.js?v=20261221d"></script>
 </body>
 </html>
