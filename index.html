@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="assets/base.css?v=20261221">
+<link rel="stylesheet" href="assets/base.css?v=20261221b">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="home">
@@ -23,6 +23,10 @@
     </a>
   </div>
 </header>
+
+<button class="wing-trigger" id="wingTrigger" type="button" aria-controls="siteIndex" aria-expanded="false" aria-label="打开索引">
+  <img src="assets/img/cola-wing.png" alt="" width="256" height="256">
+</button>
 
 <main>
   <section class="hero" id="home" aria-labelledby="heroTitle">
@@ -77,28 +81,10 @@
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--home">
   <div class="wrap">
     <div class="footer__top">
       <blockquote class="footer__quote">云上于天，需；君子以饮食宴乐。<cite>《周易 · 需卦 · 象》</cite></blockquote>
-      <div class="footer__cols">
-        <div class="footer__col">
-          <h3>四卷索引</h3>
-          <ul>
-            <li><a href="cai/index.html">卷一 · 材</a></li>
-            <li><a href="wei/index.html">卷二 · 味</a></li>
-            <li><a href="qi/index.html">卷三 · 器</a></li>
-            <li><a href="fa/index.html">卷四 · 法</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h3>站内</h3>
-          <ul>
-            <li><a href="index.html">首页</a></li>
-            <li><a href="about/index.html">关于</a></li>
-          </ul>
-        </div>
-      </div>
     </div>
     <div class="footer__bottom">
       <div>
@@ -110,6 +96,39 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261221"></script>
+<div class="site-index" id="siteIndex" aria-hidden="true">
+  <div class="site-index__scrim" data-index-close></div>
+  <aside class="site-index__panel" role="dialog" aria-modal="true" aria-labelledby="siteIndexTitle" tabindex="-1">
+    <div class="site-index__head">
+      <div>
+        <span class="site-index__kicker">CONTENTS</span>
+        <h2 class="site-index__title" id="siteIndexTitle">索引</h2>
+      </div>
+      <button class="site-index__close" type="button" data-index-close aria-label="关闭索引">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="site-index__body">
+      <section class="site-index__group" aria-labelledby="indexVolumes">
+        <h3 id="indexVolumes">四卷索引</h3>
+        <ul>
+          <li><a href="cai/index.html">卷一 · 材</a></li>
+          <li><a href="wei/index.html">卷二 · 味</a></li>
+          <li><a href="qi/index.html">卷三 · 器</a></li>
+          <li><a href="fa/index.html">卷四 · 法</a></li>
+        </ul>
+      </section>
+      <section class="site-index__group" aria-labelledby="indexSite">
+        <h3 id="indexSite">站内</h3>
+        <ul>
+          <li><a href="index.html" aria-current="page">首页</a></li>
+          <li><a href="about/index.html">关于</a></li>
+        </ul>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<script src="assets/site.js?v=20261221b"></script>
 </body>
 </html>

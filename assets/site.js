@@ -33,6 +33,46 @@
     }
   }
 
+  /* ---------- wing-triggered site index ---------- */
+  var indexDrawer = doc.getElementById('siteIndex');
+  var indexTrigger = doc.getElementById('wingTrigger');
+  if(indexDrawer && indexTrigger){
+    var indexPanel = indexDrawer.querySelector('.site-index__panel');
+    var indexLastFocus = null;
+    var openIndex = function(){
+      indexLastFocus = doc.activeElement;
+      indexDrawer.classList.add('is-open');
+      indexDrawer.setAttribute('aria-hidden', 'false');
+      indexTrigger.setAttribute('aria-expanded', 'true');
+      doc.documentElement.classList.add('index-open');
+      if(indexPanel) indexPanel.focus();
+    };
+    var closeIndex = function(){
+      indexDrawer.classList.remove('is-open');
+      indexDrawer.setAttribute('aria-hidden', 'true');
+      indexTrigger.setAttribute('aria-expanded', 'false');
+      doc.documentElement.classList.remove('index-open');
+      if(indexLastFocus && indexLastFocus.focus) indexLastFocus.focus();
+    };
+    indexTrigger.addEventListener('click', function(){
+      if(indexDrawer.classList.contains('is-open')) closeIndex(); else openIndex();
+    });
+    indexDrawer.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('[data-index-close]')) closeIndex();
+    });
+    doc.addEventListener('keydown', function(e){
+      if(!indexDrawer.classList.contains('is-open')) return;
+      if(e.key === 'Escape'){ closeIndex(); return; }
+      if(e.key === 'Tab' && indexPanel){
+        var focusable = Array.prototype.slice.call(indexPanel.querySelectorAll('a[href], button:not([disabled])'));
+        if(!focusable.length) return;
+        var firstEl = focusable[0], lastEl = focusable[focusable.length - 1];
+        if(e.shiftKey && doc.activeElement === firstEl){ e.preventDefault(); lastEl.focus(); }
+        else if(!e.shiftKey && doc.activeElement === lastEl){ e.preventDefault(); firstEl.focus(); }
+      }
+    });
+  }
+
   /* ---------- accessible tabs ---------- */
   doc.querySelectorAll('[data-tabs]').forEach(function(root){
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
