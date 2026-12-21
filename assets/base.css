@@ -140,11 +140,6 @@ ul,ol{padding:0;list-style:none}
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(120% 80% at 50% 42%,#f8cf4e 0%,#f2c230 48%,#e3ae1c 100%);
 }
-.hero__parallax{
-  position:absolute;inset:0;z-index:1;
-  transform:translate3d(0,calc(var(--hero-shift,0px) * -1),0);
-  will-change:transform;
-}
 .hero__type{
   --ts:clamp(78px,14.4vw,230px);
   position:absolute;left:0;right:0;top:50%;z-index:1;
