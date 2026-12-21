@@ -160,4 +160,22 @@
 
   /* ---------- current year ---------- */
   doc.querySelectorAll('[data-year]').forEach(function(el){ el.textContent = String(new Date().getFullYear()); });
+
+  /* ---------- say hello form (demo only) ---------- */
+  doc.querySelectorAll('#sayForm').forEach(function(form){
+    var status = doc.getElementById('sayStatus');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      var data = new FormData(form);
+      var name = String(data.get('name') || '').trim() || '朋友';
+      var message = String(data.get('message') || '').trim();
+      if(!message){
+        if(status) status.textContent = '留言还空着，写一句再走吧。';
+        return;
+      }
+      if(status) status.textContent = '收到了，' + name + '。这是一份演示表单，内容不会上传到服务器。';
+      form.reset();
+    });
+  });
 })();

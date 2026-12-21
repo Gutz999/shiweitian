@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"></noscript>
-<link rel="stylesheet" href="../assets/base.css?v=20261221l">
+<link rel="stylesheet" href="../css/base.css?v=20261221m">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -52,22 +52,62 @@
 
       <div class="people reveal">
         <article class="person" role="button" tabindex="0" aria-pressed="false">
-          <div class="person__avatar" aria-hidden="true"><img src="../assets/img/avatar-xia.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
+          <div class="person__avatar" aria-hidden="true"><img src="../img/avatar-xia.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
           <h3 class="person__name">夏明辉</h3>
           <p class="person__role">主思路 · 策划</p>
         </article>
         <article class="person" role="button" tabindex="0" aria-pressed="false">
-          <div class="person__avatar" aria-hidden="true"><img src="../assets/img/avatar-cai.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
+          <div class="person__avatar" aria-hidden="true"><img src="../img/avatar-cai.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
           <h3 class="person__name">蔡杭志</h3>
           <p class="person__role">执行方案</p>
         </article>
         <article class="person" role="button" tabindex="0" aria-pressed="false">
-          <div class="person__avatar" aria-hidden="true"><img src="../assets/img/avatar-qi.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
+          <div class="person__avatar" aria-hidden="true"><img src="../img/avatar-qi.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
           <h3 class="person__name">齐旭芳</h3>
           <p class="person__role">执行方案</p>
         </article>
       </div>
 
+    </div>
+  </section>
+
+  <section class="say" aria-labelledby="sayTitle">
+    <div class="wrap">
+      <div class="say__grid">
+        <div class="say__intro reveal">
+          <span class="kicker">留言 / SAY HELLO</span>
+          <h2 class="section__title" id="sayTitle">留一句话<br><em>在灶边</em>。</h2>
+          <p class="say__note">火候可以慢慢学，话也可以慢慢说。关于食材、调味、锅具，或只是今天这顿饭，都可以留在这里。</p>
+          <p class="say__hint">本站没有后台，也不会上传或保存你的内容。这是课程作业里的表单演示。</p>
+        </div>
+        <form class="say__form reveal" id="sayForm">
+          <div class="form__row">
+            <div class="field">
+              <label for="sayName">称呼</label>
+              <input id="sayName" name="name" type="text" autocomplete="name" maxlength="20" placeholder="怎么称呼你" required>
+            </div>
+            <div class="field">
+              <label for="sayTopic">想聊的话题</label>
+              <select id="sayTopic" name="topic">
+                <option value="食材与节气">食材与节气</option>
+                <option value="调味与火候">调味与火候</option>
+                <option value="器具与养护">器具与养护</option>
+                <option value="网站建议">网站建议</option>
+                <option value="随便聊聊">随便聊聊</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sayMessage">留言</label>
+            <textarea id="sayMessage" name="message" rows="4" maxlength="300" placeholder="一句话，或者一段关于吃的心事。" required></textarea>
+          </div>
+          <div class="form__actions">
+            <button class="btn btn--solid" type="submit">把话留在灶边</button>
+            <span class="form__note">必填：称呼、留言</span>
+          </div>
+          <p class="form__status" id="sayStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -109,6 +149,6 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=20261221l"></script>
+<script src="../js/site.js?v=20261221m"></script>
 </body>
 </html>
