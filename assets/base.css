@@ -60,7 +60,6 @@ ul,ol{padding:0;list-style:none}
 .site-header__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);flex:none}
 .brand__name{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.08em;line-height:1}
-.brand__sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--gold-ink);white-space:nowrap}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);flex-wrap:nowrap}
 .nav a{
   position:relative;text-decoration:none;font-family:var(--display);font-size:15px;
@@ -72,7 +71,6 @@ ul,ol{padding:0;list-style:none}
 .nav a[aria-current="page"]{color:var(--ink);font-weight:600}
 @media (max-width:620px){
   .site-header__in{gap:10px;height:58px}
-  .brand__sub{display:none}
   .brand__name{font-size:19px}
   .nav{gap:12px}
   .nav a{font-size:13px;letter-spacing:.02em}
@@ -186,7 +184,6 @@ ul,ol{padding:0;list-style:none}
 .site-header--hero .nav a:hover{color:#000}
 .site-header--hero .nav a::after{background:var(--forest-deep)}
 .site-header--hero .brand{color:var(--forest-deep)}
-.site-header--hero .brand__sub{color:var(--forest-deep);opacity:.72}
 
 .hero{
   position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:0;overflow:hidden;
